@@ -7,8 +7,6 @@ Original file is located at
     https://colab.research.google.com/drive/1SkdJDQhR8yACBN4ydMObZc448CtHE0AD
 """
 
-!pip install -q streamlit
-
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -22,7 +20,6 @@ st.set_page_config(
 
 df = pd.read_csv('vacinacao_corrigido.csv')
 
-df.head()
 
 st.title("Dashboard de Vacinação")
 
