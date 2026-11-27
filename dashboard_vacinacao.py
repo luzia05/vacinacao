@@ -165,7 +165,7 @@ st.plotly_chart(fig2, width='stretch')
 
 # GRÁFICO C - VACINAÇÕES DIÁRIAS NA ÁSIA E NA CHINA
 
-# GRÁFICO C - VACINAÇÕES DIÁRIAS NA ÁSIA E NA CHINA
+# GRÁFICO C - VACINAÇÕES DIÁRIAS NA ÁSIA E CHINA
 
 # Preparar os dados
 df_hist = df.copy()
@@ -186,18 +186,15 @@ df_hist = df_hist.query(
     "location == 'ASIA' or location == 'CHINA'"
 )
 
-# Remover valores ausentes
-df_hist = df_hist.dropna(
-    subset=['daily_vaccinations']
-)
+df_hist = df_hist.dropna(subset=['daily_vaccinations'])
 
-# Criar histogramas separados por localidade
+# Criar um único histograma com barras agrupadas
 fig3 = px.histogram(
     df_hist,
     x='daily_vaccinations',
     color='location',
-    facet_row='location',
-    nbins=25,
+    barmode='group',
+    nbins=20,
     title='Distribuição das Vacinações Diárias - Ásia e China',
     labels={
         'daily_vaccinations': 'Quantidade de Vacinações Diárias',
@@ -207,31 +204,19 @@ fig3 = px.histogram(
         'ASIA': '#4E403B',
         'CHINA': '#C47E5A'
     },
-    height=800
+    height=650
 )
 
-# Personalizar os eixos
-fig3.update_xaxes(
-    matches=None,
-    title_text='Vacinações Diárias'
-)
-
-fig3.update_yaxes(
-    title_text='Número de Dias'
-)
-
-# Personalizar a apresentação
+# Personalizar o gráfico
 fig3.update_layout(
     template='plotly_white',
+    xaxis_title='Quantidade de Vacinações Diárias',
+    yaxis_title='Número de Dias',
+    legend_title_text='Localidade',
     font=dict(color='#4E403B'),
     title_font=dict(size=22, color='#4E403B'),
-    showlegend=False,
-    bargap=0.05
-)
-
-# Simplificar os títulos dos painéis
-fig3.for_each_annotation(
-    lambda a: a.update(text=a.text.split('=')[-1])
+    bargap=0.08,
+    bargroupgap=0.03
 )
 
 # Exibir no Streamlit
